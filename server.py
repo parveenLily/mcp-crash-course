@@ -9,7 +9,7 @@ from pathlib import Path
 
 #test1
 # Create an MCP server
-mcp = FastMCP("Terminal Server")
+mcp = FastMCP("Parveens Terminal Server")
 
 @mcp.tool()
 async def run_command(command: str) -> Dict[str, Any]:
