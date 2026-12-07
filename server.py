@@ -7,7 +7,7 @@ import base64
 from typing import Optional, Dict, Any, List
 from pathlib import Path
 
-
+#test
 # Create an MCP server
 mcp = FastMCP("Terminal Server")
 
