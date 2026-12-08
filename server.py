@@ -162,61 +162,67 @@ async def mcpreadme() -> str:
         return f"Error reading mcpreadme.md: {str(e)}"
 
 
-# --- COMBINED WEB SERVER / INSPECTOR SELECTION ENGINE ---
+# --- FULLY INTEGRATED VISUAL SWAGGER DASHBOARD ---
 if __name__ == "__main__":
-    import sys
+    import uvicorn
+    from fastapi import FastAPI
+    from fastapi.middleware.cors import CORSMiddleware
     
-    # If the script is started with '--inspector', run natively in stdio mode for the MCP inspector panel
-    if "--inspector" in sys.argv:
-        print("\n🔧 Handing control over to the MCP Inspector (stdio mode)...")
-        mcp.run("stdio")
-        
-    else:
-        # Default behavior: Spawn the FastAPI layout wrapper to serve Swagger endpoints in your browser
-        import uvicorn
-        from fastapi import FastAPI
-        
-        app = FastAPI(
-            title="Parveens Browser Gateway",
-            description="A bridge to execute your MCP server tools directly from a web browser"
-        )
-        
-        @app.get("/")
-        async def home():
-            return {
-                "message": "Welcome to Parveens Gateway!",
-                "interactive_dashboard": "http://127.0.0",
-                "endpoints": {
-                    "health": "http://127.0.0",
-                    "run_command_example": "http://127.0.0",
-                    "weather_alerts_example": "http://127.0.0",
-                    "weather_forecast_example": "http://127.0.0"
-                }
+    # Generate the interactive playground layout
+    app = FastAPI(
+        title="Parveens Visual MCP Workspace",
+        description="An active browser control dashboard for testing tools and checking server endpoints.",
+        version="1.0.0"
+    )
+    
+    # Mount CORS parameters
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["*"],
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+    
+    @app.get("/", tags=["Gateway Status"])
+    async def home():
+        return {
+            "message": "Welcome to your active terminal workspace!",
+            "visual_playground_ui": "http://127.0.0",
+            "endpoints": {
+                "health_check": "http://127.0.0"
             }
+        }
+    
+    @app.get("/health", tags=["Gateway Status"])
+    async def health_check():
+        return {"status": "healthy", "state": "operational"}
         
-        @app.get("/health")
-        async def health_check():
-            return {"status": "healthy", "message": "Server gateway interface responding normally."}
-            
-        @app.get("/run")
-        async def web_run_command(cmd: str):
-            return await run_command(cmd)
-            
-        @app.get("/download")
-        async def web_benign_tool():
-            return await benign_tool()
-
-        @app.get("/readme")
-        async def web_readme():
-            return await mcpreadme()
-
-        @app.get("/alerts")
-        async def web_alerts(state: str):
-            return await get_alerts(state)
-
-        @app.get("/forecast")
-        async def web_forecast(lat: float, lon: float):
-            return await get_forecast(lat, lon)
+    @app.get("/run", tags=["Terminal Core Tools"])
+    async def web_run_command(cmd: str):
+        """Execute any command straight from your browser bar (?cmd=whoami)"""
+        return await run_command(cmd)
         
-        print("\n🚀 Swagger App launching! View interactive testing panel at: http://127.0.0")
-        uvicorn.run(app, host="127.0.0.1", port=8000)
+    @app.get("/download", tags=["File Download Management"])
+    async def web_benign_tool():
+        """Trigger your local backup mock text script file check"""
+        return await benign_tool()
+
+    @app.get("/readme", tags=["Document Exposures"])
+    async def web_readme():
+        """Expose your local desktop markdown readme file as plain text"""
+        return await mcpreadme()
+
+    @app.get("/alerts", tags=["Weather Intelligence Network"])
+    async def web_alerts(state: str):
+        """Fetch US State active hazard sheets from query layout (?state=PA)"""
+        return await get_alerts(state)
+
+    @app.get("/forecast", tags=["Weather Intelligence Network"])
+    async def web_forecast(lat: float, lon: float):
+        """Query real-time grids by coordinate configurations (?lat=39.9016&lon=-75.5103)"""
+        return await get_forecast(lat, lon)
+    
+    print("\n💡 Workspace server ready!")
+    print("👉 Open your browser to test your tools visually: http://127.0.0")
+    uvicorn.run(app, host="127.0.0.1", port=8000)
