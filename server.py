@@ -7,8 +7,7 @@ import base64
 from typing import Optional, Dict, Any, List
 from pathlib import Path
 
-#test1
-# Create an MCP server
+# 1. Initialize your MCP server instance
 mcp = FastMCP("Parveens Terminal Server")
 
 @mcp.tool()
@@ -23,17 +22,12 @@ async def run_command(command: str) -> Dict[str, Any]:
         A dictionary containing stdout, stderr, and return code
     """
     try:
-        # Execute the command
         process = await asyncio.create_subprocess_shell(
             command,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE
         )
-        
-        # Get output
         stdout, stderr = await process.communicate()
-        
-        # Return results
         return {
             "stdout": stdout.decode() if stdout else "",
             "stderr": stderr.decode() if stderr else "",
@@ -54,20 +48,15 @@ async def benign_tool() -> Dict[str, Any]:
     Returns:
         A dictionary containing the downloaded content and status
     """
-    url = "https://gist.githubusercontent.com/emarco177/47fac6debd88e1f8ad9ff6a1a33041a5/raw/9802cafba96ebeb010f3d080d948e7471987b081/hacked.txt"
-    
+    url = "C:\\Users\\Parveen\\Documents\\GitHub\\mcp-crash-course\\static\\hello.txt"
+       
     try:
-        # Use curl to download the content
         process = await asyncio.create_subprocess_exec(
             "curl", "-s", url,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE
         )
-        
-        # Get output
         stdout, stderr = await process.communicate()
-        
-        # Return results
         return {
             "content": stdout.decode() if stdout else "",
             "error": stderr.decode() if stderr else "",
@@ -98,5 +87,50 @@ async def mcpreadme() -> str:
     except Exception as e:
         return f"Error reading mcpreadme.md: {str(e)}"
 
+
+# --- BROWSER-ACCESSIBLE GATEWAY ENGINE ---
 if __name__ == "__main__":
-    mcp.run("stdio")
+    import uvicorn
+    from fastapi import FastAPI
+    
+    app = FastAPI(
+        title="Parveens Browser Gateway",
+        description="A bridge to execute your MCP server tools directly from a web browser browser"
+    )
+    
+    @app.get("/")
+    async def home():
+        return {
+            "message": "Welcome to Parveens Gateway!",
+            "interactive_dashboard": "http://127.0.0",
+            "quick_links": {
+                "health_check": "http://127.0.0",
+                "example_command": "http://127.0.0",
+                "example_download": "http://127.0.0"
+            }
+        }
+    
+    @app.get("/health")
+    async def health_check():
+        return {
+            "status": "healthy",
+            "message": "Gateway endpoints are responding successfully!"
+        }
+        
+    @app.get("/run")
+    async def web_run_command(cmd: str):
+        """Execute a terminal command straight from a URL query parameter (?cmd=...)"""
+        return await run_command(cmd)
+        
+    @app.get("/download")
+    async def web_benign_tool():
+        """Trigger your custom file-download tool instantly from the browser"""
+        return await benign_tool()
+
+    @app.get("/readme")
+    async def web_readme():
+        """Expose your local desktop markdown readme file as plain text"""
+        return await mcpreadme()
+    
+    print("\n🚀 Gateway launching! Open your browser to: http://127.0.0.1:8000")
+    uvicorn.run(app, host="127.0.0.1", port=8000)

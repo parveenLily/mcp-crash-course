@@ -1,0 +1,17 @@
+
+Once running, use these exact URLs in your browser to execute the endpoints:
+
+• To check the health endpoint:text
+http://127.0.0.1:8000/health
+Use code with caution.
+• To run a terminal command (e.g., whoami):text
+http://127.0.0.1:8000/run?cmd=whoami
+Use code with caution.
+• To run your curl download tool:text
+http://127.0.0.1:8000/download
+Use code with caution.
+• To read your desktop markdown readme:text
+http://127.0.0.1:8000/readme
+Use code with caution.
+• To open the interactive visual dashboard (Swagger UI):text
+http://127.0.0.1:8000/docs
