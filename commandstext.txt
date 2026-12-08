@@ -1,3 +1,8 @@
+original repo:
+https://github.com/emarco177/mcp-crash-course
+parveenrepo:
+https://github.com/parveenLily/mcp-crash-course/blob/main/server.py
+
 
 Once running, use these exact URLs in your browser to execute the endpoints:
 
@@ -15,3 +20,17 @@ http://127.0.0.1:8000/readme
 Use code with caution.
 • To open the interactive visual dashboard (Swagger UI):text
 http://127.0.0.1:8000/docs
+
+
+
+3. Exactly How to Run Both Tools Simultaneously
+
+Open two separate, split terminal tabs inside your VS Code window:
+• Terminal Tab 1 (For Swagger UI Interface):bash
+python server.py
+Use code with caution.
+Now leave this running and go to your browser at http://127.0.0 to test everything interactively!
+• Terminal Tab 2 (For MCP Inspector Dashboard Panel):
+Click the + icon in VS Code to spawn another terminal space right next to the current one, then run:bash
+npx @modelcontextprotocol/inspector python server.py --inspector
+
