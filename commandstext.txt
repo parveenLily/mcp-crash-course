@@ -3,6 +3,9 @@ https://github.com/emarco177/mcp-crash-course
 parveenrepo:
 https://github.com/parveenLily/mcp-crash-course/blob/main/server.py
 
+--cd to .venv and activate the env
+cd C:\Users\Parveen\Documents\GitHub\mcp-crash-course
+.venv\Scripts\Activate.ps1
 
 Once running, use these exact URLs in your browser to execute the endpoints:
 
