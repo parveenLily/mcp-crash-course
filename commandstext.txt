@@ -8,6 +8,9 @@ cd C:\Users\Parveen\Documents\GitHub\mcp-crash-course
 .venv\Scripts\Activate.ps1
 python server.py
 
+
+https://dsm-executive-reporting-kit.vercel.app/
+
 Once running, use these exact URLs in your browser to execute the endpoints:
 
 • To check the health endpoint:text
