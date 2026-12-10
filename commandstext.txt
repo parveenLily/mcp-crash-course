@@ -6,6 +6,7 @@ https://github.com/parveenLily/mcp-crash-course/blob/main/server.py
 --cd to .venv and activate the env
 cd C:\Users\Parveen\Documents\GitHub\mcp-crash-course
 .venv\Scripts\Activate.ps1
+python server.py
 
 Once running, use these exact URLs in your browser to execute the endpoints:
 
@@ -37,3 +38,37 @@ Now leave this running and go to your browser at http://127.0.0 to test everythi
 Click the + icon in VS Code to spawn another terminal space right next to the current one, then run:bash
 npx @modelcontextprotocol/inspector python server.py --inspector
 
+
+cursor:
+http://127.0.0.1:6274/webhooks/events
+
+http://127.0.0.1:6274/?MCP_INSPECTOR_API_TOKEN=5204dfdd5d45fcf41d38f0d65008d86e19b12db4960e892cc26cd231d9d5a65f
+
+
+[[package]]
+name = "fastmcp"
+version = "2.10.5"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "authlib" },
+    { name = "cyclopts" },
+    { name = "exceptiongroup" },
+    { name = "httpx" },
+    { name = "mcp" },
+    { name = "openapi-pydantic" },
+    { name = "pydantic", extra = ["email"] },
+    { name = "pyperclip" },
+    { name = "python-dotenv" },
+    { name = "rich" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ec/08/7e9c8dc9c2712ccc6393383ef6d7999b84f658ee37cabc42f853e72f86e1/fastmcp-2.10.5.tar.gz", hash = "sha256:f829e0b11c4d136db1d81e20e8acb19cf5108f64059482d1853f3c940326cf04", size = 1618410 }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/9e/74/453a1e6d7673b831a04ac0167d34a3c21cf2a17d55b4d242f262474fff1f/fastmcp-2.10.5-py3-none-any.whl", hash = "sha256:ab218f6a66b61f6f83c413d37aa18f5c30882c44c8925f39ecd02dd855826540", size = 201275 },
+]
+
+
+app = researchmcp(
+            title="Parveens Visual MCP Workspace  Server1",
+            description="An active browser control dashboard for testing tools and checking server endpoints.",
+            version="1.0.0"
+        )

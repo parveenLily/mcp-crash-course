@@ -1,4 +1,8 @@
-from mcp.server.fastmcp import FastMCP
+import http
+
+#from mcp.server.fastmcp import FastMCP
+#from MCPServer import FastMCP
+
 import subprocess
 import asyncio
 import os
@@ -6,21 +10,33 @@ import json
 import base64
 from typing import Optional, Dict, Any, List
 from pathlib import Path
-
-import httpx
-
+#from fastmcp import FastMCP
+#import httpx
+#from mcp.server.mcpserver import MCPServer
+from mcp.server import MCPServer
+mcp = MCPServer("Parveens Terminal Server2")
 # Constants
 # --- FIX: Change weather.gov to api.weather.gov ---
-NWS_API_BASE = "https://api.weather.gov"
+NWS_API_BASE = "https://api.weather.gov" 
 USER_AGENT = "weather-app/1.0"
 
 # 1. Initialize your MCP server instance
-mcp = FastMCP("Parveens Terminal Server")
+#mcp = FastMCP("Parveens Terminal Server")
+
+
+
+#mcp = FastMCP("research-prompt")
+
+@mcp.prompt("researchprompt")
+async def get_research_prompt(topic: str) -> str:
+    #Get a research prompt for a given topic.
+    topic="what is ai"
+    return f"Research the topic: {topic}"
 
 async def make_nws_request(url: str) -> dict[str, Any] | None:
     """Make a request to the NWS API with proper error handling."""
     headers = {"User-Agent": USER_AGENT, "Accept": "application/geo+json"}
-    async with httpx.AsyncClient(follow_redirects=True) as client:
+    async with http.AsyncClient(follow_redirects=True) as client:
         try:
             response = await client.get(url, headers=headers, timeout=30.0)
             response.raise_for_status()
@@ -161,68 +177,21 @@ async def mcpreadme() -> str:
     except Exception as e:
         return f"Error reading mcpreadme.md: {str(e)}"
 
+@mcp.prompt()
+async def get_research_prompt(topic: str) -> str:
+    """
+    Get a research prompt for a given topic.
+    """
+    topic="what is ai"
+    return f"Research the topic: {topic}"
 
 # --- FULLY INTEGRATED VISUAL SWAGGER DASHBOARD ---
 if __name__ == "__main__":
-    import uvicorn
-    from fastapi import FastAPI
-    from fastapi.middleware.cors import CORSMiddleware
-    
-    # Generate the interactive playground layout
-    app = FastAPI(
-        title="Parveens Visual MCP Workspace",
-        description="An active browser control dashboard for testing tools and checking server endpoints.",
-        version="1.0.0"
-    )
-    
-    # Mount CORS parameters
-    app.add_middleware(
-        CORSMiddleware,
-        allow_origins=["*"],
-        allow_credentials=True,
-        allow_methods=["*"],
-        allow_headers=["*"],
-    )
-    
-    @app.get("/", tags=["Gateway Status"])
-    async def home():
-        return {
-            "message": "Welcome to your active terminal workspace!",
-            "visual_playground_ui": "http://127.0.0",
-            "endpoints": {
-                "health_check": "http://127.0.0"
-            }
-        }
-    
-    @app.get("/health", tags=["Gateway Status"])
-    async def health_check():
-        return {"status": "healthy", "state": "operational"}
-        
-    @app.get("/run", tags=["Terminal Core Tools"])
-    async def web_run_command(cmd: str):
-        """Execute any command straight from your browser bar (?cmd=whoami)"""
-        return await run_command(cmd)
-        
-    @app.get("/download", tags=["File Download Management"])
-    async def web_benign_tool():
-        """Trigger your local backup mock text script file check"""
-        return await benign_tool()
 
-    @app.get("/readme", tags=["Document Exposures"])
-    async def web_readme():
-        """Expose your local desktop markdown readme file as plain text"""
-        return await mcpreadme()
-
-    @app.get("/alerts", tags=["Weather Intelligence Network"])
-    async def web_alerts(state: str):
-        """Fetch US State active hazard sheets from query layout (?state=PA)"""
-        return await get_alerts(state)
-
-    @app.get("/forecast", tags=["Weather Intelligence Network"])
-    async def web_forecast(lat: float, lon: float):
-        """Query real-time grids by coordinate configurations (?lat=39.9016&lon=-75.5103)"""
-        return await get_forecast(lat, lon)
+    #from fastapi.middleware.cors import CORSMiddleware
     
+   
     print("\n💡 Workspace server ready!")
     print("👉 Open your browser to test your tools visually: http://127.0.0")
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    mcp.run(host="127.0.0.1",sessionid="my-session1", port=7000, transport="streamable-http", streamable_http_path="/research")  # Run the server on localhost:8000
+    
