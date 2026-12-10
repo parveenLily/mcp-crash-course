@@ -8,6 +8,7 @@ import httpx2 as httpx  # MCP v2 strictly requires httpx2 under the hood
 NWS_API_BASE = "https://weather.gov"
 USER_AGENT = "weather-app/1.0"
 
+
 mcp = MCPServer("Parveens Terminal Server")
 
 async def make_nws_request(url: str) -> dict[str, Any] | None:
